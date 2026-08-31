@@ -464,7 +464,11 @@ impl VirtualCPU for KvmCpu {
 						if let Some(s) = self.stats.as_mut() {
 							s.increment_val(VmExit::Shutdown)
 						}
-						return Ok(VcpuStopReason::Exit(0));
+						if self.kernel_info.uhyve_interface_version.0 >= 2 {
+							return Ok(VcpuStopReason::Exit(1));
+						} else {
+							return Ok(VcpuStopReason::Exit(0));
+						}
 					}
 					VcpuExit::IoIn(port, addr) => {
 						if let Some(s) = self.stats.as_mut() {

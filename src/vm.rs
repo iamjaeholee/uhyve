@@ -135,6 +135,7 @@ pub(crate) struct KernelInfo<MemLayout: MemoryLayout> {
 	// currently only needed in gdb
 	pub params: Params,
 	pub path: PathBuf,
+	pub uhyve_interface_version: UhyveIfVersion,
 }
 
 /// The signal for kicking vCPUs out of KVM_RUN.
@@ -368,6 +369,7 @@ impl<VirtBackend: VirtualizationBackend<VirtioNetImpl: NetworkBackend>> UhyveVm<
 			layout,
 			path: kernel_path,
 			params,
+			uhyve_interface_version: uhyve_interface_version,
 		});
 
 		let legacy_mapping = if let Some(version) = hermit_version {
